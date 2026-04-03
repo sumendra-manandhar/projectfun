@@ -1,0 +1,160 @@
+{
+  "hash": "3c99eaf7",
+  "configHash": "8e34e882",
+  "lockfileHash": "f0d30651",
+  "browserHash": "711ad588",
+  "optimized": {
+    "@amcharts/amcharts5": {
+      "src": "../../../../../../node_modules/@amcharts/amcharts5/index.js",
+      "file": "@amcharts_amcharts5.js",
+      "fileHash": "8f3de9de",
+      "needsInterop": false
+    },
+    "@amcharts/amcharts5-geodata/worldLow": {
+      "src": "../../../../../../node_modules/@amcharts/amcharts5-geodata/worldLow.js",
+      "file": "@amcharts_amcharts5-geodata_worldLow.js",
+      "fileHash": "14e531b9",
+      "needsInterop": false
+    },
+    "@amcharts/amcharts5/map": {
+      "src": "../../../../../../node_modules/@amcharts/amcharts5/map.js",
+      "file": "@amcharts_amcharts5_map.js",
+      "fileHash": "cb2739ba",
+      "needsInterop": false
+    },
+    "@angular/common": {
+      "src": "../../../../../../node_modules/@angular/common/fesm2022/common.mjs",
+      "file": "@angular_common.js",
+      "fileHash": "5c18821c",
+      "needsInterop": false
+    },
+    "@angular/core": {
+      "src": "../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
+      "file": "@angular_core.js",
+      "fileHash": "d38a709c",
+      "needsInterop": false
+    },
+    "@angular/forms": {
+      "src": "../../../../../../node_modules/@angular/forms/fesm2022/forms.mjs",
+      "file": "@angular_forms.js",
+      "fileHash": "6dce9fb7",
+      "needsInterop": false
+    },
+    "@angular/platform-browser": {
+      "src": "../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
+      "file": "@angular_platform-browser.js",
+      "fileHash": "11f24a42",
+      "needsInterop": false
+    },
+    "@angular/router": {
+      "src": "../../../../../../node_modules/@angular/router/fesm2022/router.mjs",
+      "file": "@angular_router.js",
+      "fileHash": "1190bd9b",
+      "needsInterop": false
+    },
+    "@fullcalendar/angular": {
+      "src": "../../../../../../node_modules/@fullcalendar/angular/fesm2020/fullcalendar-angular.mjs",
+      "file": "@fullcalendar_angular.js",
+      "fileHash": "43ff78f9",
+      "needsInterop": false
+    },
+    "@fullcalendar/daygrid": {
+      "src": "../../../../../../node_modules/@fullcalendar/daygrid/index.js",
+      "file": "@fullcalendar_daygrid.js",
+      "fileHash": "a94e3f8b",
+      "needsInterop": false
+    },
+    "@fullcalendar/interaction": {
+      "src": "../../../../../../node_modules/@fullcalendar/interaction/index.js",
+      "file": "@fullcalendar_interaction.js",
+      "fileHash": "00517f59",
+      "needsInterop": false
+    },
+    "@fullcalendar/timegrid": {
+      "src": "../../../../../../node_modules/@fullcalendar/timegrid/index.js",
+      "file": "@fullcalendar_timegrid.js",
+      "fileHash": "3b9905f9",
+      "needsInterop": false
+    },
+    "@popperjs/core": {
+      "src": "../../../../../../node_modules/@popperjs/core/lib/index.js",
+      "file": "@popperjs_core.js",
+      "fileHash": "bd0fa68d",
+      "needsInterop": false
+    },
+    "flatpickr": {
+      "src": "../../../../../../node_modules/flatpickr/dist/esm/index.js",
+      "file": "flatpickr.js",
+      "fileHash": "fe03215c",
+      "needsInterop": false
+    },
+    "ng-apexcharts": {
+      "src": "../../../../../../node_modules/ng-apexcharts/fesm2022/ng-apexcharts.mjs",
+      "file": "ng-apexcharts.js",
+      "fileHash": "c463d056",
+      "needsInterop": false
+    },
+    "rxjs": {
+      "src": "../../../../../../node_modules/rxjs/dist/esm5/index.js",
+      "file": "rxjs.js",
+      "fileHash": "74080780",
+      "needsInterop": false
+    },
+    "swiper/element/bundle": {
+      "src": "../../../../../../node_modules/swiper/swiper-element-bundle.mjs",
+      "file": "swiper_element_bundle.js",
+      "fileHash": "940f0c4b",
+      "needsInterop": false
+    },
+    "zone.js": {
+      "src": "../../../../../../node_modules/zone.js/fesm2015/zone.js",
+      "file": "zone__js.js",
+      "fileHash": "79f83c96",
+      "needsInterop": true
+    },
+    "tslib": {
+      "src": "../../../../../../node_modules/tslib/tslib.es6.mjs",
+      "file": "tslib.js",
+      "fileHash": "e060f1cb",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "apexcharts.esm-WEHNMXK3": {
+      "file": "apexcharts__esm-WEHNMXK3.js"
+    },
+    "core.esm-2MKW7Y4Z": {
+      "file": "core__esm-2MKW7Y4Z.js"
+    },
+    "apexcharts.ssr.esm-6RZRXFP6": {
+      "file": "apexcharts__ssr__esm-6RZRXFP6.js"
+    },
+    "chunk-IL2F47GR": {
+      "file": "chunk-IL2F47GR.js"
+    },
+    "chunk-LW3THO4T": {
+      "file": "chunk-LW3THO4T.js"
+    },
+    "chunk-UVR6FQ26": {
+      "file": "chunk-UVR6FQ26.js"
+    },
+    "chunk-7W7VD26Q": {
+      "file": "chunk-7W7VD26Q.js"
+    },
+    "chunk-NQ5HO4XV": {
+      "file": "chunk-NQ5HO4XV.js"
+    },
+    "chunk-VC4MSWW7": {
+      "file": "chunk-VC4MSWW7.js"
+    },
+    "chunk-Y72XGDAT": {
+      "file": "chunk-Y72XGDAT.js"
+    },
+    "chunk-HSWANC32": {
+      "file": "chunk-HSWANC32.js"
+    },
+    "chunk-3DBEZTN3": {
+      "file": "chunk-3DBEZTN3.js"
+    }
+  }
+}

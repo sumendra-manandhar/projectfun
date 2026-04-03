@@ -1,0 +1,88 @@
+<section class="col-span-12 lg:col-span-9">
+  <div
+    class="mb-5 rounded-lg p-4 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700"
+  >
+    <div *ngIf="!selectedOrganizationId" class="mb-6">
+      <h4 class="text-xl font-semibold text-black dark:text-white mb-4">
+        Select an Organization
+      </h4>
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div
+          *ngFor="let org of organizations"
+          class="cursor-pointer rounded-lg border border-stroke p-4 hover:bg-gray-50 dark:border-strokedark dark:hover:bg-meta-4/10"
+          (click)="selectOrganization(org.id)"
+        >
+          <h5
+            class="text-lg font-medium text-black dark:text-white dark:hover:text-black"
+          >
+            {{ org.name }}
+          </h5>
+
+          <p class="text-sm text-body dark:text-gray-400">
+            Click to select this organization
+          </p>
+        </div>
+        <div
+          class="cursor-pointer rounded-lg border border-dashed border-stroke p-4 hover:bg-gray-50 dark:border-strokedark dark:hover:bg-meta-4/10 flex items-center justify-center"
+          (click)="addNewOrganization()"
+        >
+          <span
+            class="text-lg font-medium text-primary dark:text-white dark:hover:text-black"
+            >+ Add New Organization</span
+          >
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="selectedOrganizationId" class="mb-6">
+      <div class="flex items-center justify-between mb-4">
+        <h4 class="text-xl font-semibold text-black dark:text-white">
+          Dashboard for
+          {{ organizations.find(o => o.id === selectedOrganizationId)?.name }}
+        </h4>
+        <button
+          class="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-center font-medium text-white hover:bg-opacity-90"
+          (click)="goBack()"
+        >
+          Change Organization
+        </button>
+      </div>
+      <p class="text-body dark:text-gray-400">
+        Welcome to the dashboard of
+        {{ organizations.find(o => o.id === selectedOrganizationId)?.name }}.
+        Here you can manage your organization's data.
+      </p>
+      <!-- Placeholder for future dashboard content -->
+      <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <div
+          class="rounded-lg border border-stroke bg-gray-50 p-4 dark:border-strokedark dark:bg-gray-800"
+        >
+          <h6 class="text-sm font-medium text-black dark:text-white">
+            Total Users
+          </h6>
+          <p class="text-2xl font-bold text-primary">1,234</p>
+        </div>
+        <div
+          class="rounded-lg border border-stroke bg-gray-50 p-4 dark:border-strokedark dark:bg-gray-800"
+        >
+          <h6 class="text-sm font-medium text-black dark:text-white">
+            Revenue
+          </h6>
+          <p class="text-2xl font-bold text-primary">$56,789</p>
+        </div>
+        <div
+          class="rounded-lg border border-stroke bg-gray-50 p-4 dark:border-strokedark dark:bg-gray-800"
+        >
+          <h6 class="text-sm font-medium text-black dark:text-white">Orders</h6>
+          <p class="text-2xl font-bold text-primary">890</p>
+        </div>
+        <div
+          class="rounded-lg border border-stroke bg-gray-50 p-4 dark:border-strokedark dark:bg-gray-800"
+        >
+          <h6 class="text-sm font-medium text-black dark:text-white">Growth</h6>
+          <p class="text-2xl font-bold text-primary">+12%</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

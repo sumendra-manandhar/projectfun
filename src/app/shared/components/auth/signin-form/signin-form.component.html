@@ -1,0 +1,562 @@
+<!-- <div class="w-full max-w-md pt-10 mx-auto">
+  <a
+    routerLink="/dashboard"
+    class="inline-flex items-center text-sm text-gray-500 transition-colors hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="1em"
+      height="1em"
+      viewBox="0 0 20 20"
+      fill="none"
+      class="size-5"
+    >
+      <path
+        d="M12.7083 5L7.5 10.2083L12.7083 15.4167"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+    </svg>
+    Back to dashboard
+  </a>
+</div> -->
+
+<div class="flex flex-col justify-center flex-1 w-full max-w-md mx-auto">
+  <div>
+    <div class="mb-5 sm:mb-8">
+      <h1
+        class="mb-2 font-semibold text-gray-800 text-title-sm dark:text-white/90 sm:text-title-md"
+      >
+        Sign In
+      </h1>
+      <p class="text-sm text-gray-500 dark:text-gray-400">
+        Choose email or mobile login and enter your password.
+      </p>
+
+      <div
+        class="grid grid-cols-2 gap-1 mt-4 mb-4 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden"
+      >
+        <button
+          type="button"
+          (click)="loginMethod = 'email'"
+          [ngClass]="{
+            'bg-brand-500 text-white': loginMethod === 'email',
+            'bg-white text-gray-700 dark:bg-gray-800 dark:text-gray-300':
+              loginMethod !== 'email',
+          }"
+          class="h-11 w-full text-sm font-semibold transition-colors"
+        >
+          Email
+        </button>
+        <button
+          type="button"
+          (click)="loginMethod = 'phone'"
+          [ngClass]="{
+            'bg-brand-500 text-white': loginMethod === 'phone',
+            'bg-white text-gray-700 dark:bg-gray-800 dark:text-gray-300':
+              loginMethod !== 'phone',
+          }"
+          class="h-11 w-full text-sm font-semibold transition-colors"
+        >
+          Mobile
+        </button>
+      </div>
+
+      <!-- OAuth Buttons -->
+
+      <!-- Divider -->
+      <!-- <div class="relative py-3 sm:py-5">
+        <div class="absolute inset-0 flex items-center">
+          <div
+            class="w-full border-t border-gray-200 dark:border-gray-800"
+          ></div>
+        </div>
+        <div class="relative flex justify-center text-sm">
+          <span
+            class="p-2 text-gray-400 bg-white dark:bg-gray-900 sm:px-5 sm:py-2"
+          >
+            Or
+          </span>
+        </div>
+      </div> -->
+
+      <!-- Form -->
+      <form (ngSubmit)="onSignIn()" class="space-y-6">
+        <div>
+          <app-label>
+            {{ loginMethod === "email" ? "Email" : "Mobile" }}
+            <span class="text-error-500">*</span>
+          </app-label>
+          <ng-container *ngIf="loginMethod === 'email'">
+            <app-input-field
+              type="email"
+              placeholder="info@gmail.com"
+              [(value)]="email"
+              name="email"
+              class="form-input"
+              required
+            />
+          </ng-container>
+          <ng-container *ngIf="loginMethod === 'phone'">
+            <app-input-field
+              type="tel"
+              placeholder="+1234567890"
+              [(value)]="phone"
+              name="phone"
+              class="form-input"
+              required
+            />
+          </ng-container>
+        </div>
+
+        <div>
+          <app-label>Password <span class="text-error-500">*</span></app-label>
+          <div class="relative">
+            <app-input-field
+              [type]="showPassword ? 'text' : 'password'"
+              placeholder="Enter your password"
+              [(value)]="password"
+              name="password"
+              class="form-input"
+              required
+            />
+            <span
+              (click)="togglePasswordVisibility()"
+              class="absolute z-30 -translate-y-1/2 cursor-pointer right-4 top-1/2"
+            >
+              @if (showPassword) {
+                <svg
+                  width="1em"
+                  height="1em"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="fill-gray-500 dark:fill-gray-400 size-5"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M10.0002 13.8619C7.23361 13.8619 4.86803 12.1372 3.92328 9.70241C4.86804 7.26761 7.23361 5.54297 10.0002 5.54297C12.7667 5.54297 15.1323 7.26762 16.0771 9.70243C15.1323 12.1372 12.7667 13.8619 10.0002 13.8619ZM10.0002 4.04297C6.48191 4.04297 3.49489 6.30917 2.4155 9.4593C2.3615 9.61687 2.3615 9.78794 2.41549 9.94552C3.49488 13.0957 6.48191 15.3619 10.0002 15.3619C13.5184 15.3619 16.5055 13.0957 17.5849 9.94555C17.6389 9.78797 17.6389 9.6169 17.5849 9.45932C16.5055 6.30919 13.5184 4.04297 10.0002 4.04297ZM9.99151 7.84413C8.96527 7.84413 8.13333 8.67606 8.13333 9.70231C8.13333 10.7286 8.96527 11.5605 9.99151 11.5605H10.0064C11.0326 11.5605 11.8646 10.7286 11.8646 9.70231C11.8646 8.67606 11.0326 7.84413 10.0064 7.84413H9.99151Z"
+                  ></path>
+                </svg>
+              } @else {
+                <svg
+                  width="1em"
+                  height="1em"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="fill-gray-500 dark:fill-gray-400 size-5"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M4.63803 3.57709C4.34513 3.2842 3.87026 3.2842 3.57737 3.57709C3.28447 3.86999 3.28447 4.34486 3.57737 4.63775L4.85323 5.91362C3.74609 6.84199 2.89363 8.06395 2.4155 9.45936C2.3615 9.61694 2.3615 9.78801 2.41549 9.94558C3.49488 13.0957 6.48191 15.3619 10.0002 15.3619C11.255 15.3619 12.4422 15.0737 13.4994 14.5598L15.3625 16.4229C15.6554 16.7158 16.1302 16.7158 16.4231 16.4229C16.716 16.13 16.716 15.6551 16.4231 15.3622L4.63803 3.57709ZM12.3608 13.4212L10.4475 11.5079C10.3061 11.5423 10.1584 11.5606 10.0064 11.5606H9.99151C8.96527 11.5606 8.13333 10.7286 8.13333 9.70237C8.13333 9.5461 8.15262 9.39434 8.18895 9.24933L5.91885 6.97923C5.03505 7.69015 4.34057 8.62704 3.92328 9.70247C4.86803 12.1373 7.23361 13.8619 10.0002 13.8619C10.8326 13.8619 11.6287 13.7058 12.3608 13.4212ZM16.0771 9.70249C15.7843 10.4569 15.3552 11.1432 14.8199 11.7311L15.8813 12.7925C16.6329 11.9813 17.2187 11.0143 17.5849 9.94561C17.6389 9.78803 17.6389 9.61696 17.5849 9.45938C16.5055 6.30925 13.5184 4.04303 10.0002 4.04303C9.13525 4.04303 8.30244 4.17999 7.52218 4.43338L8.75139 5.66259C9.1556 5.58413 9.57311 5.54303 10.0002 5.54303C12.7667 5.54303 15.1323 7.26768 16.0771 9.70249Z"
+                  ></path>
+                </svg>
+              }
+            </span>
+          </div>
+        </div>
+
+        <div *ngIf="errorMessage" class="text-sm text-error-500">
+          {{ errorMessage }}
+        </div>
+
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <app-checkbox [(checked)]="isChecked" label="Keep me logged in" />
+          </div>
+          <!-- <button
+      (click)="openModal()"
+      class="flex w-full items-center justify-center gap-2 rounded-full border border-gray-300 bg-white px-4 py-3 text-sm font-medium text-gray-700 shadow-theme-xs hover:bg-gray-50 hover:text-gray-800 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-white/[0.03] dark:hover:text-gray-200 lg:inline-flex lg:w-auto"
+    >
+      <svg
+        class="fill-current"
+        width="18"
+        height="18"
+        viewBox="0 0 18 18"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          fill-rule="evenodd"
+          clip-rule="evenodd"
+          d="M15.0911 2.78206C14.2125 1.90338 12.7878 1.90338 11.9092 2.78206L4.57524 10.116C4.26682 10.4244 4.0547 10.8158 3.96468 11.2426L3.31231 14.3352C3.25997 14.5833 3.33653 14.841 3.51583 15.0203C3.69512 15.1996 3.95286 15.2761 4.20096 15.2238L7.29355 14.5714C7.72031 14.4814 8.11172 14.2693 8.42013 13.9609L15.7541 6.62695C16.6327 5.74827 16.6327 4.32365 15.7541 3.44497L15.0911 2.78206ZM12.9698 3.84272C13.2627 3.54982 13.7376 3.54982 14.0305 3.84272L14.6934 4.50563C14.9863 4.79852 14.9863 5.2734 14.6934 5.56629L14.044 6.21573L12.3204 4.49215L12.9698 3.84272ZM11.2597 5.55281L5.6359 11.1766C5.53309 11.2794 5.46238 11.4099 5.43238 11.5522L5.01758 13.5185L6.98394 13.1037C7.1262 13.0737 7.25666 13.003 7.35947 12.9002L12.9833 7.27639L11.2597 5.55281Z"
+          fill=""
+        />
+      </svg>
+      Edit
+    </button> -->
+        </div>
+
+        <app-button className="w-full" size="sm" (btnClick)="onSignIn()">
+          Sign in
+        </app-button>
+      </form>
+
+      <div class="mt-5">
+        <p
+          class="text-sm font-normal text-center text-gray-700 dark:text-gray-400 sm:text-start"
+        >
+          Don't have an account?
+          <a
+            routerLink="/signup"
+            class="text-brand-500 hover:text-brand-600 dark:text-brand-400"
+          >
+            Sign Up
+          </a>
+        </p>
+      </div>
+      <button
+        (click)="openModal()"
+        class="text-sm text-brand-500 hover:text-brand-600 dark:text-brand-400"
+      >
+        Forgot password?
+      </button>
+    </div>
+    <!-- Modal -->
+    <app-modal
+      [isOpen]="isOpen"
+      (close)="closeModal()"
+      className="max-w-[700px] m-4"
+    >
+      <div
+        class="relative w-full p-4 overflow-y-auto bg-white no-scrollbar rounded-3xl dark:bg-gray-900 lg:p-11"
+      >
+        <div class="px-2 pr-14">
+          <h4
+            class="mb-2 text-2xl font-semibold text-gray-800 dark:text-white/90"
+          >
+            Forgot Password
+          </h4>
+          <p class="mb-6 text-sm text-gray-500 dark:text-gray-400 lg:mb-7">
+            Securely recover your account with email or mobile verification.
+          </p>
+        </div>
+
+        <form
+          class="flex flex-col"
+          (ngSubmit)="
+            forgotStep === 1
+              ? sendActivationCode()
+              : forgotStep === 2
+                ? verifyOtp()
+                : resetPassword()
+          "
+        >
+          <ol
+            class="flex items-center w-full p-3 space-x-2 text-sm font-medium text-center text-body bg-neutral-primary-soft border border-default rounded-base shadow-xs sm:p-4 sm:space-x-4 rtl:space-x-reverse"
+          >
+            <li
+              class="flex items-center"
+              [ngClass]="{ 'text-fg-brand': forgotStep === 1 }"
+            >
+              <span
+                class="flex items-center justify-center w-5 h-5 me-2 text-xs border rounded-full shrink-0"
+                [ngClass]="{
+                  'border-brand bg-brand-500 text-white': forgotStep === 1,
+                  'border-body text-body': forgotStep !== 1,
+                }"
+                >1</span
+              >
+              Verify
+              <svg
+                class="w-5 h-5 ms-2 rtl:rotate-180"
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                fill="none"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="m7 16 4-4-4-4m6 8 4-4-4-4"
+                />
+              </svg>
+            </li>
+            <li
+              class="flex items-center"
+              [ngClass]="{ 'text-fg-brand': forgotStep === 2 }"
+            >
+              <span
+                class="flex items-center justify-center w-5 h-5 me-2 text-xs border rounded-full shrink-0"
+                [ngClass]="{
+                  'border-brand bg-brand-500 text-white': forgotStep === 2,
+                  'border-body text-body': forgotStep !== 2,
+                }"
+                >2</span
+              >
+              Code
+              <svg
+                class="w-5 h-5 ms-2 rtl:rotate-180"
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                fill="none"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="m7 16 4-4-4-4m6 8 4-4-4-4"
+                />
+              </svg>
+            </li>
+            <li
+              class="flex items-center"
+              [ngClass]="{ 'text-fg-brand': forgotStep === 3 }"
+            >
+              <span
+                class="flex items-center justify-center w-5 h-5 me-2 text-xs border rounded-full shrink-0"
+                [ngClass]="{
+                  'border-brand bg-brand-500 text-white': forgotStep === 3,
+                  'border-body text-body': forgotStep !== 3,
+                }"
+                >3</span
+              >
+              Reset
+            </li>
+          </ol>
+
+          <div class="space-y-3">
+            <ng-container *ngIf="forgotStep === 1">
+              <div class="flex justify-center gap-2 mb-3">
+                <button
+                  type="button"
+                  class="px-4 py-2 rounded-xl font-semibold transition-all"
+                  [ngClass]="{
+                    'bg-brand-500 text-white shadow-lg':
+                      forgotMethod === 'email',
+                    'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300':
+                      forgotMethod !== 'email',
+                  }"
+                  (click)="forgotMethod = 'email'"
+                >
+                  Email
+                </button>
+                <button
+                  type="button"
+                  class="px-4 py-2 rounded-xl font-semibold transition-all"
+                  [ngClass]="{
+                    'bg-brand-500 text-white shadow-lg':
+                      forgotMethod === 'phone',
+                    'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300':
+                      forgotMethod !== 'phone',
+                  }"
+                  (click)="forgotMethod = 'phone'"
+                >
+                  Mobile
+                </button>
+              </div>
+
+              <div>
+                <app-label>
+                  {{ forgotMethod === "email" ? "Email" : "Mobile Number" }}
+                  <span class="text-error-500">*</span>
+                </app-label>
+                <ng-container *ngIf="forgotMethod === 'email'">
+                  <app-input-field
+                    type="email"
+                    placeholder="info@gmail.com"
+                    [(value)]="forgotEmail"
+                    name="forgotEmail"
+                    class="form-input"
+                    required
+                  />
+                </ng-container>
+                <ng-container *ngIf="forgotMethod === 'phone'">
+                  <app-input-field
+                    type="tel"
+                    placeholder="+1234567890"
+                    [(value)]="forgotPhone"
+                    name="forgotPhone"
+                    class="form-input"
+                    required
+                  />
+                </ng-container>
+              </div>
+
+              <app-button
+                className="w-full"
+                size="sm"
+                (btnClick)="sendActivationCode()"
+              >
+                Send activation code
+              </app-button>
+            </ng-container>
+
+            <ng-container *ngIf="forgotStep === 2">
+              <div class="text-sm text-gray-600 dark:text-gray-300">
+                Code sent to
+                <strong>{{
+                  forgotMethod === "email" ? forgotEmail : forgotPhone
+                }}</strong
+                >.
+              </div>
+              <div class="flex items-center justify-between gap-4">
+                <div class="text-sm text-gray-500 dark:text-gray-400">
+                  Expires in
+                  <span class="font-semibold">{{
+                    timerSeconds | number: "2.0"
+                  }}</span
+                  >s
+                </div>
+                <button
+                  type="button"
+                  class="text-sm text-brand-500 hover:text-brand-600 dark:text-brand-400"
+                  [disabled]="timerSeconds > 0"
+                  (click)="retrySendActivationCode()"
+                >
+                  Resend code
+                </button>
+              </div>
+
+              <div>
+                <app-label>Enter Verification Code</app-label>
+                <app-input-field
+                  type="text"
+                  placeholder="123456"
+                  [(value)]="otpCode"
+                  name="otpCode"
+                  class="form-input"
+                  maxlength="6"
+                  required
+                />
+              </div>
+
+              <div class="flex justify-between mt-3">
+                <button
+                  type="button"
+                  class="text-sm text-gray-500 dark:text-gray-400 hover:text-brand-500"
+                  (click)="forgotStep = 1"
+                >
+                  Back
+                </button>
+                <app-button
+                  className="w-full"
+                  size="sm"
+                  (btnClick)="verifyOtp()"
+                >
+                  Verify code
+                </app-button>
+              </div>
+            </ng-container>
+
+            <ng-container *ngIf="forgotStep === 3">
+              <div>
+                <app-label
+                  >New Password <span class="text-error-500">*</span></app-label
+                >
+                <app-input-field
+                  [type]="showPassword ? 'text' : 'password'"
+                  [(value)]="newPassword"
+                  placeholder="New password"
+                  name="newPassword"
+                  class="form-input"
+                  required
+                />
+              </div>
+              <div>
+                <app-label
+                  >Confirm Password
+                  <span class="text-error-500">*</span></app-label
+                >
+                <app-input-field
+                  [type]="showPassword ? 'text' : 'password'"
+                  [(value)]="confirmPassword"
+                  placeholder="Confirm new password"
+                  name="confirmPassword"
+                  class="form-input"
+                  required
+                />
+              </div>
+
+              <div
+                class="text-xs text-gray-500 dark:text-gray-400 space-y-1 mb-2"
+              >
+                <p
+                  [class]="
+                    resetPasswordRequirements.length
+                      ? 'text-green-600'
+                      : 'text-error-500'
+                  "
+                >
+                  • At least 8 characters
+                </p>
+                <p
+                  [class]="
+                    resetPasswordRequirements.uppercase
+                      ? 'text-green-600'
+                      : 'text-error-500'
+                  "
+                >
+                  • Uppercase letter
+                </p>
+                <p
+                  [class]="
+                    resetPasswordRequirements.lowercase
+                      ? 'text-green-600'
+                      : 'text-error-500'
+                  "
+                >
+                  • Lowercase letter
+                </p>
+                <p
+                  [class]="
+                    resetPasswordRequirements.number
+                      ? 'text-green-600'
+                      : 'text-error-500'
+                  "
+                >
+                  • Number
+                </p>
+                <p
+                  [class]="
+                    resetPasswordRequirements.special
+                      ? 'text-green-600'
+                      : 'text-error-500'
+                  "
+                >
+                  • Special character
+                </p>
+              </div>
+
+              <app-button
+                className="w-full"
+                size="sm"
+                (btnClick)="resetPassword()"
+                [disabled]="!isResetPasswordValid || !resetPasswordsMatch"
+              >
+                Set new password
+              </app-button>
+            </ng-container>
+
+            <div *ngIf="errorMessage" class="text-sm text-error-500">
+              {{ errorMessage }}
+            </div>
+          </div>
+
+          <div class="mt-4 text-center">
+            <button
+              type="button"
+              class="text-sm text-gray-500 dark:text-gray-400 hover:text-brand-500"
+              (click)="closeModal()"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </app-modal>
+  </div>
+</div>
